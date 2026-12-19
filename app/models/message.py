@@ -14,6 +14,7 @@ class Message(Base):
         ForeignKey("conversations.id", ondelete="CASCADE")
     )
     role: Mapped[int] = mapped_column(Text)
+    content: Mapped[str] = mapped_column(Text)
     prompt_tokens: Mapped[int | None]
     completion_tokens: Mapped[int | None]
     cost: Mapped[Decimal] = mapped_column(Numeric(16,10))
